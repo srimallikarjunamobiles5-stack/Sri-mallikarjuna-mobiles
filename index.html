@@ -6,118 +6,299 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SRI MALLIKARJUNA MOBILES</title>
 <style>
-body{font-family:Arial;background:#f1f4f9;margin:0;color:#222}
-header{background:#102b50;color:white;padding:22px;text-align:center}
-.container{padding:15px;max-width:700px;margin:auto}
-.card{background:white;padding:16px;margin:12px 0;border-radius:12px;box-shadow:0 2px 8px #ccc}
-input,select,button{width:100%;padding:12px;margin:7px 0;box-sizing:border-box;border-radius:7px;border:1px solid #bbb;font-size:16px}
-button{background:#102b50;color:white;border:0;font-weight:bold}
-.item{border-bottom:1px solid #ddd;padding:12px 0}
-.low{color:red;font-weight:bold}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5fa;color:#172033}
+header{background:#123b70;color:white;padding:22px 15px;text-align:center}
+header h2{margin:0 0 7px}
+header p{margin:0;font-size:14px}
+main{max-width:850px;margin:auto;padding:14px}
+.card{background:white;padding:16px;margin:13px 0;border-radius:12px;box-shadow:0 2px 8px #00000012}
+h3{margin-top:0;color:#123b70}
+input,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #ccd3df;border-radius:7px;font-size:16px}
+button{background:#1457a5;color:white;border:0;padding:12px 16px;border-radius:7px;font-size:15px;margin:4px 2px;cursor:pointer}
+button.danger{background:#b52b35}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#eaf2ff;padding:15px;border-radius:9px;text-align:center}
+.stat strong{display:block;font-size:24px;color:#123b70;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 5px;border-bottom:1px solid #ddd;text-align:left}
+.table-wrap{overflow-x:auto}
+.small{font-size:13px;color:#5c6575}
+#message{font-weight:bold;margin-top:8px}
 </style>
 </head>
 <body>
 <header>
 <h2>SRI MALLIKARJUNA MOBILES</h2>
-<p>Shop Management System</p>
+<p>Mobile Sales • Service • Shop Management</p>
+<p>Rajarajeshwari Colony, Road No. 1, Near Bommalagudi</p>
+<p>Phone: 9381251505</p>
 </header>
 
-<div class="container">
-<div class="card">
-<h3>📦 Stock Dashboard</h3>
-<p>Total Products: <b id="total">0</b></p>
-<p>Low Stock Products: <b id="low">0</b></p>
+<main>
+<section class="card">
+<h3>Dashboard / డ్యాష్‌బోర్డ్</h3>
+<div class="stats">
+<div class="stat">Total Products<strong id="totalProducts">0</strong></div>
+<div class="stat">Low Stock<strong id="lowStock">0</strong></div>
+<div class="stat">Total Sales<strong id="totalSales">₹0</strong></div>
+<div class="stat">Sales Count<strong id="salesCount">0</strong></div>
 </div>
+</section>
 
-<div class="card">
-<h3>➕ Add New Stock</h3>
-<input id="name" placeholder="Product Name">
+<section class="card">
+<h3>Add New Stock / కొత్త స్టాక్ జోడించండి</h3>
+<label>Product Name / వస్తువు పేరు</label>
+<input id="productName" placeholder="Example: Samsung Charger">
+<label>Category / రకం</label>
 <select id="category">
 <option>Mobile</option>
 <option>Accessories</option>
+<option>Other</option>
 </select>
-<input id="qty" type="number" placeholder="Quantity">
-<input id="buy" type="number" placeholder="Purchase Price">
-<input id="sell" type="number" placeholder="Selling Price">
-<button onclick="addStock()">ADD STOCK</button>
-</div>
+<label>Quantity / సంఖ్య</label>
+<input id="quantity" type="number" min="1" placeholder="Quantity">
+<label>Purchase Price / కొనుగోలు ధర (₹)</label>
+<input id="purchasePrice" type="number" min="0" placeholder="Purchase price">
+<label>Selling Price / అమ్మే ధర (₹)</label>
+<input id="sellingPrice" type="number" min="0" placeholder="Selling price">
+<button onclick="addProduct()">Add Stock / జోడించండి</button>
+</section>
 
-<div class="card">
-<h3>📋 Stock In / Stock Out</h3>
-<input id="changeId" type="number" placeholder="Product Number">
-<input id="changeQty" type="number" placeholder="Quantity">
-<button onclick="changeStock(1)">STOCK IN</button>
-<button onclick="changeStock(-1)">STOCK OUT</button>
-<p>Stock Out అంటే అమ్మినప్పుడు లేదా స్టాక్ తగ్గినప్పుడు ఉపయోగించండి.</p>
-</div>
+<section class="card">
+<h3>Sales & Billing / అమ్మకాలు</h3>
+<label>Customer Name / కస్టమర్ పేరు</label>
+<input id="customerName" placeholder="Customer name (optional)">
+<label>Select Product / వస్తువు ఎంచుకోండి</label>
+<select id="saleProduct"></select>
+<label>Sale Quantity / అమ్మే సంఖ్య</label>
+<input id="saleQuantity" type="number" min="1" value="1">
+<button onclick="makeSale()">Complete Sale / అమ్మకం చేయండి</button>
+<div id="bill"></div>
+</section>
 
-<div class="card">
-<h3>📱 Available Stock</h3>
-<div id="list"></div>
+<section class="card">
+<h3>Stock In / Stock Out</h3>
+<label>Select Product</label>
+<select id="moveProduct"></select>
+<label>Quantity</label>
+<input id="moveQuantity" type="number" min="1" placeholder="Quantity">
+<button onclick="changeStock(1)">Stock In / స్టాక్ పెంచండి</button>
+<button class="danger" onclick="changeStock(-1)">Stock Out / స్టాక్ తగ్గించండి</button>
+</section>
+
+<section class="card">
+<h3>Available Stock / ప్రస్తుతం ఉన్న స్టాక్</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Product</th><th>Qty</th><th>Buy ₹</th><th>Sell ₹</th></tr></thead>
+<tbody id="stockList"></tbody>
+</table>
 </div>
+<p id="message"></p>
+</section>
+
+<section class="card">
+<h3>Low Stock Alert / తక్కువ స్టాక్</h3>
+<div id="lowStockList">No alerts</div>
+</section>
+
+<section class="card">
+<h3>Sales History / అమ్మకాల వివరాలు</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Total ₹</th></tr></thead>
+<tbody id="salesList"></tbody>
+</table>
 </div>
+</section>
+</main>
 
 <script>
-let stock=JSON.parse(localStorage.getItem("shopStock")||"[]");
+const STOCK_KEY = "shopStock";
+const SALES_KEY = "shopSales";
 
-function save(){
-localStorage.setItem("shopStock",JSON.stringify(stock));
-show();
+function readData(key){
+  try{
+    const value = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(value) ? value : [];
+  }catch(e){ return []; }
 }
 
-function addStock(){
-let name=document.getElementById("name").value.trim();
-let category=document.getElementById("category").value;
-let qty=Number(document.getElementById("qty").value);
-let buy=Number(document.getElementById("buy").value);
-let sell=Number(document.getElementById("sell").value);
+let products = readData(STOCK_KEY);
+let sales = readData(SALES_KEY);
 
-if(!name||qty<=0||buy<0||sell<0){
-alert("Please enter valid details");
-return;
+function saveData(){
+  localStorage.setItem(STOCK_KEY, JSON.stringify(products));
+  localStorage.setItem(SALES_KEY, JSON.stringify(sales));
 }
 
-stock.push({name,category,qty,buy,sell});
-save();
-document.getElementById("name").value="";
-document.getElementById("qty").value="";
-document.getElementById("buy").value="";
-document.getElementById("sell").value="";
-alert("Stock Added Successfully!");
+function money(value){
+  return "₹" + Number(value || 0).toFixed(2);
+}
+
+function showMessage(message){
+  document.getElementById("message").textContent = message;
+}
+
+function addProduct(){
+  const name = document.getElementById("productName").value.trim();
+  const category = document.getElementById("category").value;
+  const qty = Number(document.getElementById("quantity").value);
+  const buy = Number(document.getElementById("purchasePrice").value);
+  const sell = Number(document.getElementById("sellingPrice").value);
+
+  if(!name || !Number.isInteger(qty) || qty < 1 || buy < 0 || sell < 0 ||
+     document.getElementById("purchasePrice").value === "" ||
+     document.getElementById("sellingPrice").value === ""){
+    alert("Please enter valid product details.");
+    return;
+  }
+
+  products.push({
+    id: Date.now(),
+    name:name,
+    category:category,
+    quantity:qty,
+    purchasePrice:buy,
+    sellingPrice:sell
+  });
+
+  saveData();
+  document.getElementById("productName").value="";
+  document.getElementById("quantity").value="";
+  document.getElementById("purchasePrice").value="";
+  document.getElementById("sellingPrice").value="";
+  showMessage("Stock added successfully!");
+  render();
+}
+
+function makeSale(){
+  const id = Number(document.getElementById("saleProduct").value);
+  const qty = Number(document.getElementById("saleQuantity").value);
+  const product = products.find(p => Number(p.id) === id);
+
+  if(!product || !Number.isInteger(qty) || qty < 1){
+    alert("Please select a product and enter a valid quantity.");
+    return;
+  }
+  if(Number(product.quantity) < qty){
+    alert("Not enough stock available!");
+    return;
+  }
+
+  product.quantity = Number(product.quantity) - qty;
+  const total = Number(product.sellingPrice) * qty;
+  const customer = document.getElementById("customerName").value.trim();
+
+  const sale = {
+    date:new Date().toLocaleString(),
+    product:product.name,
+    quantity:qty,
+    total:total,
+    customer:customer
+  };
+
+  sales.unshift(sale);
+  saveData();
+
+  document.getElementById("bill").textContent =
+    "Sale recorded! Customer: " + (customer || "Walk-in") +
+    " | Product: " + product.name +
+    " | Quantity: " + qty +
+    " | Total: " + money(total);
+
+  document.getElementById("customerName").value="";
+  document.getElementById("saleQuantity").value="1";
+  showMessage("Sale completed successfully!");
+  render();
 }
 
 function changeStock(direction){
-let id=Number(document.getElementById("changeId").value)-1;
-let qty=Number(document.getElementById("changeQty").value);
-if(!Number.isInteger(id)||!stock[id]||qty<=0){
-alert("Enter a valid product number and quantity");
-return;
-}
-if(stock[id].qty+direction*qty<0){
-alert("Not enough stock!");
-return;
-}
-stock[id].qty+=direction*qty;
-save();
-alert("Stock Updated!");
+  const id = Number(document.getElementById("moveProduct").value);
+  const qty = Number(document.getElementById("moveQuantity").value);
+  const product = products.find(p => Number(p.id) === id);
+
+  if(!product || !Number.isInteger(qty) || qty < 1){
+    alert("Please select a product and enter a valid quantity.");
+    return;
+  }
+  if(direction < 0 && Number(product.quantity) < qty){
+    alert("Not enough stock!");
+    return;
+  }
+
+  product.quantity = Number(product.quantity) + (direction * qty);
+  saveData();
+  document.getElementById("moveQuantity").value="";
+  showMessage("Stock updated successfully!");
+  render();
 }
 
-function show(){
-let html="";
-stock.forEach((p,i)=>{
-html+=`<div class="item">
-<b>${i+1}. ${p.name}</b><br>
-Category: ${p.category}<br>
-Quantity: <b class="${p.qty<=3?'low':''}">${p.qty}</b><br>
-Purchase: ₹${p.buy} | Selling: ₹${p.sell}
-${p.qty<=3?'<p class="low">LOW STOCK ALERT</p>':''}
-</div>`;
-});
-document.getElementById("list").innerHTML=html||"No products added yet";
-document.getElementById("total").innerText=stock.length;
-document.getElementById("low").innerText=stock.filter(p=>p.qty<=3).length;
+function addOption(select, product){
+  const option = document.createElement("option");
+  option.value = product.id;
+  option.textContent = product.name + " (Stock: " + product.quantity + ")";
+  select.appendChild(option);
 }
-show();
+
+function render(){
+  const stockList = document.getElementById("stockList");
+  const lowList = document.getElementById("lowStockList");
+  const saleSelect = document.getElementById("saleProduct");
+  const moveSelect = document.getElementById("moveProduct");
+
+  stockList.replaceChildren();
+  lowList.replaceChildren();
+  saleSelect.replaceChildren();
+  moveSelect.replaceChildren();
+
+  let lowCount = 0;
+
+  products.forEach(p => {
+    const row = document.createElement("tr");
+    [p.name,p.quantity,money(p.purchasePrice),money(p.sellingPrice)].forEach(value => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
+    });
+    stockList.appendChild(row);
+
+    if(Number(p.quantity) <= 3){
+      lowCount++;
+      const item = document.createElement("p");
+      item.textContent = p.name + " — Only " + p.quantity + " left";
+      lowList.appendChild(item);
+    }
+
+    addOption(saleSelect,p);
+    addOption(moveSelect,p);
+  });
+
+  if(lowCount === 0) lowList.textContent = "No low stock alerts";
+
+  document.getElementById("totalProducts").textContent = products.length;
+  document.getElementById("lowStock").textContent = lowCount;
+  document.getElementById("totalSales").textContent =
+    money(sales.reduce((sum,s) => sum + Number(s.total || 0),0));
+  document.getElementById("salesCount").textContent = sales.length;
+
+  const salesList = document.getElementById("salesList");
+  salesList.replaceChildren();
+
+  sales.forEach(s => {
+    const row = document.createElement("tr");
+    [s.date,s.product,s.quantity,money(s.total)].forEach(value => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
+    });
+    salesList.appendChild(row);
+  });
+}
+
+render();
 </script>
 </body>
 </html>
+
