@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,50 +6,118 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SRI MALLIKARJUNA MOBILES</title>
 <style>
-body {
-  margin: 0;
-  font-family: Arial;
-  background: #f2f4f8;
-  text-align: center;
-}
-header {
-  background: #101c3a;
-  color: white;
-  padding: 30px 10px;
-}
-h1 { font-size: 25px; }
-.card {
-  background: white;
-  margin: 20px;
-  padding: 25px;
-  border-radius: 15px;
-}
-button {
-  background: #101c3a;
-  color: white;
-  padding: 14px 25px;
-  border: 0;
-  border-radius: 8px;
-}
+body{font-family:Arial;background:#f1f4f9;margin:0;color:#222}
+header{background:#102b50;color:white;padding:22px;text-align:center}
+.container{padding:15px;max-width:700px;margin:auto}
+.card{background:white;padding:16px;margin:12px 0;border-radius:12px;box-shadow:0 2px 8px #ccc}
+input,select,button{width:100%;padding:12px;margin:7px 0;box-sizing:border-box;border-radius:7px;border:1px solid #bbb;font-size:16px}
+button{background:#102b50;color:white;border:0;font-weight:bold}
+.item{border-bottom:1px solid #ddd;padding:12px 0}
+.low{color:red;font-weight:bold}
 </style>
 </head>
 <body>
-
 <header>
-<h1>SRI MALLIKARJUNA MOBILES</h1>
-<p>Mobiles | Accessories | Services</p>
-<p>మొబైల్స్ | యాక్సెసరీస్ | సర్వీసెస్</p>
+<h2>SRI MALLIKARJUNA MOBILES</h2>
+<p>Shop Management System</p>
 </header>
 
+<div class="container">
 <div class="card">
-<h2>Welcome!</h2>
-<p>మీ మొబైల్ షాప్‌కు స్వాగతం</p>
-<h3>Mobile Services</h3>
-<p>Mobile Repairing & Software Services</p>
-<h3>Accessories</h3>
-<p>Chargers | Covers | Earphones</p>
-<button>Contact Us</button>
+<h3>📦 Stock Dashboard</h3>
+<p>Total Products: <b id="total">0</b></p>
+<p>Low Stock Products: <b id="low">0</b></p>
 </div>
 
+<div class="card">
+<h3>➕ Add New Stock</h3>
+<input id="name" placeholder="Product Name">
+<select id="category">
+<option>Mobile</option>
+<option>Accessories</option>
+</select>
+<input id="qty" type="number" placeholder="Quantity">
+<input id="buy" type="number" placeholder="Purchase Price">
+<input id="sell" type="number" placeholder="Selling Price">
+<button onclick="addStock()">ADD STOCK</button>
+</div>
+
+<div class="card">
+<h3>📋 Stock In / Stock Out</h3>
+<input id="changeId" type="number" placeholder="Product Number">
+<input id="changeQty" type="number" placeholder="Quantity">
+<button onclick="changeStock(1)">STOCK IN</button>
+<button onclick="changeStock(-1)">STOCK OUT</button>
+<p>Stock Out అంటే అమ్మినప్పుడు లేదా స్టాక్ తగ్గినప్పుడు ఉపయోగించండి.</p>
+</div>
+
+<div class="card">
+<h3>📱 Available Stock</h3>
+<div id="list"></div>
+</div>
+</div>
+
+<script>
+let stock=JSON.parse(localStorage.getItem("shopStock")||"[]");
+
+function save(){
+localStorage.setItem("shopStock",JSON.stringify(stock));
+show();
+}
+
+function addStock(){
+let name=document.getElementById("name").value.trim();
+let category=document.getElementById("category").value;
+let qty=Number(document.getElementById("qty").value);
+let buy=Number(document.getElementById("buy").value);
+let sell=Number(document.getElementById("sell").value);
+
+if(!name||qty<=0||buy<0||sell<0){
+alert("Please enter valid details");
+return;
+}
+
+stock.push({name,category,qty,buy,sell});
+save();
+document.getElementById("name").value="";
+document.getElementById("qty").value="";
+document.getElementById("buy").value="";
+document.getElementById("sell").value="";
+alert("Stock Added Successfully!");
+}
+
+function changeStock(direction){
+let id=Number(document.getElementById("changeId").value)-1;
+let qty=Number(document.getElementById("changeQty").value);
+if(!Number.isInteger(id)||!stock[id]||qty<=0){
+alert("Enter a valid product number and quantity");
+return;
+}
+if(stock[id].qty+direction*qty<0){
+alert("Not enough stock!");
+return;
+}
+stock[id].qty+=direction*qty;
+save();
+alert("Stock Updated!");
+}
+
+function show(){
+let html="";
+stock.forEach((p,i)=>{
+html+=`<div class="item">
+<b>${i+1}. ${p.name}</b><br>
+Category: ${p.category}<br>
+Quantity: <b class="${p.qty<=3?'low':''}">${p.qty}</b><br>
+Purchase: ₹${p.buy} | Selling: ₹${p.sell}
+${p.qty<=3?'<p class="low">LOW STOCK ALERT</p>':''}
+</div>`;
+});
+document.getElementById("list").innerHTML=html||"No products added yet";
+document.getElementById("total").innerText=stock.length;
+document.getElementById("low").innerText=stock.filter(p=>p.qty<=3).length;
+}
+show();
+</script>
 </body>
-</html> 
+</html>
