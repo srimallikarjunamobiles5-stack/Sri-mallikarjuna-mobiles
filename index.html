@@ -323,4 +323,41 @@ showList("expenseList","expenses",x=>
 render();
 </script>
 </body>
+<section style="padding:20px;background:white;margin:15px;border-radius:10px">
+<h2>📦 Stock Maintenance</h2>
+
+<input id="productName" placeholder="Product Name">
+<input id="productModel" placeholder="Model Number">
+<input id="productPrice" type="number" placeholder="Selling Price">
+<input id="productQty" type="number" placeholder="Quantity">
+
+<button onclick="addStock()">Add Stock</button>
+
+<h3>Available Stock</h3>
+<div id="stockList"></div>
+</section>
+
+<script>
+let stock = [];
+
+function addStock(){
+ let name=document.getElementById("productName").value;
+ let model=document.getElementById("productModel").value;
+ let price=document.getElementById("productPrice").value;
+ let qty=document.getElementById("productQty").value;
+
+ if(!name || !model || !price || !qty){
+ alert("Please fill all details");
+ return;
+ }
+
+ stock.push({name,model,price,qty});
+ showStock();
+}
+
+function showStock(){
+ document.getElementById("stockList").innerHTML =
+ stock.map(p=>`<p>${p.name} - ${p.model} - ₹${p.price} - Qty: ${p.qty}</p>`).join("");
+}
+</script>
 </html>
