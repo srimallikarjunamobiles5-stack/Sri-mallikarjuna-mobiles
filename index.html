@@ -310,10 +310,10 @@ showList("serviceList","service",x=>
 showList("stockList","stock",x=>
 `<b>${x.name}</b><br>Quantity: ${x.qty}<br>Buying: ${money(x.buy)}<br>Selling: ${money(x.sell)}`);
 
-showList"customersList"
+showList("customersList","customers",x=>
 `<b>${x.name}</b><br>Phone: ${x.phone}<br>Address: ${x.address||"-"}`);
 
-showList"(customer list):
+showList("customerList","customers",x=>
 `<b>${x.name}</b><br>Phone: ${x.phone}<br>Address: ${x.address||"-"}`);
 
 showList("expenseList","expenses",x=>
