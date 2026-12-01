@@ -272,13 +272,22 @@ address:customerAddress.value
 this.reset();
 });
 
-document.getElementById("expenseForm").addEventListener("submit",function(e){
-e.preventDefault();
-addItem("expenses",{
-name:expenseName.value,
-amount:Number(expenseAmount.value)
-});
-this.reset();
+document.getElementById("stockForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("stockName").value;
+    const qty = Number(document.getElementById("stockQty").value);
+    const buy = Number(document.getElementById("stockBuy").value);
+    const sell = Number(document.getElementById("stockSell").value);
+
+    addItem("stock", {
+        name: name,
+        qty: qty,
+        buy: buy,
+        sell: sell
+    });
+
+    this.reset();
 });
 
 function render(){
