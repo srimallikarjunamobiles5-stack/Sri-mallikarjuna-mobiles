@@ -109,22 +109,85 @@ footer{text-align:center;padding:20px;color:#667085}
 <div id="serviceList"></div>
 </section>
 
-<section id="stock" class="page">
-<h3>📦 Stock Management</h3>
-<form id="stockForm">
-<label>Product Name</label>
-<input id="stockName" placeholder="Product name" required>
-<label>Quantity</label>
-<input id="stockQty" type="number" min="0" required>
-<label>Buying Price (₹)</label>
-<input id="stockBuy" type="number" min="0" required>
-<label>Selling Price (₹)</label>
-<input id="stockSell" type="number" min="0" required>
-<button class="action">Add Stock</button>
-</form>
+
+<section style="padding:20px;background:white;margin:15px;border-radius:10px">
+<h2>📦 Stock Maintenance</h2>
+
+<input id="stockName" placeholder="Product Name">
+<input id="stockModel" placeholder="Model Number">
+<input id="stockBuy" type="number" placeholder="Purchase Price">
+<input id="stockSell" type="number" placeholder="Selling Price">
+<input id="stockQty" type="number" placeholder="Quantity">
+
+<button type="button" onclick="addStock()">Add Stock</button>
+
 <h3>Available Stock</h3>
 <div id="stockList"></div>
 </section>
+
+<script>
+let stocks = JSON.parse(localStorage.getItem("mobileStocks") || "[]");
+
+function addStock() {
+    const name = document.getElementById("stockName").value.trim();
+    const model = document.getElementById("stockModel").value.trim();
+    const buy = Number(document.getElementById("stockBuy").value);
+    const sell = Number(document.getElementById("stockSell").value);
+    const qty = Number(document.getElementById("stockQty").value);
+
+    if (!name || !model || !document.getElementById("stockBuy").value ||
+        !document.getElementById("stockSell").value ||
+        document.getElementById("stockQty").value === "" ||
+        buy < 0 || sell < 0 || qty < 0) {
+        alert("Please enter all stock details correctly");
+        return;
+    }
+
+    stocks.push({name, model, buy, sell, qty});
+    localStorage.setItem("mobileStocks", JSON.stringify(stocks));
+
+    document.getElementById("stockName").value = "";
+    document.getElementById("stockModel").value = "";
+    document.getElementById("stockBuy").value = "";
+    document.getElementById("stockSell").value = "";
+    document.getElementById("stockQty").value = "";
+
+    renderStocks();
+    alert("Stock Added Successfully!");
+}
+
+function renderStocks() {
+    const list = document.getElementById("stockList");
+    list.innerHTML = "";
+
+    stocks.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.style.cssText = "padding:12px;margin:10px 0;background:#eef3fa;border-radius:8px";
+
+        const details = document.createElement("p");
+        details.textContent = item.name + " | Model: " + item.model +
+            " | Buy: ₹" + item.buy + " | Sell: ₹" + item.sell +
+            " | Qty: " + item.qty;
+
+        const del = document.createElement("button");
+        del.textContent = "Delete";
+        del.type = "button";
+        del.onclick = () => {
+            if (confirm("Delete this stock?")) {
+                stocks.splice(index, 1);
+                localStorage.setItem("mobileStocks", JSON.stringify(stocks));
+                renderStocks();
+            }
+        };
+
+        div.append(details, del);
+        list.appendChild(div);
+    });
+}
+
+renderStocks();
+</script>
+    
 
 <section id="customers" class="page">
 <h3>👥 Customer Management</h3>
