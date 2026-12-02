@@ -110,20 +110,33 @@ footer{text-align:center;padding:20px;color:#667085}
 </section>
 
 
-<section style="padding:20px;background:white;margin:15px;border-radius:10px">
-<h2>📦 Stock Maintenance</h2>
+<section id="stock" class="page">
+<h3>📦 Stock Maintenance</h3>
 
-<input id="stockName" placeholder="Product Name">
+<form id="stockForm">
+<label>Product Name</label>
+<input id="stockName" placeholder="Product Name" required>
+
+<label>Model Number</label>
 <input id="stockModel" placeholder="Model Number">
-<input id="stockBuy" type="number" placeholder="Purchase Price">
-<input id="stockSell" type="number" placeholder="Selling Price">
-<input id="stockQty" type="number" placeholder="Quantity">
 
-<button type="button" onclick="addStock()">Add Stock</button>
+<label>Purchase Price (₹)</label>
+<input id="stockBuy" type="number" min="0" required>
+
+<label>Selling Price (₹)</label>
+<input id="stockSell" type="number" min="0" required>
+
+<label>Quantity</label>
+<input id="stockQty" type="number" min="0" required>
+
+<button class="action" type="submit">Add Stock</button>
+</form>
 
 <h3>Available Stock</h3>
 <div id="stockList"></div>
 </section>
+
+
 
 <script>
 let stocks = JSON.parse(localStorage.getItem("mobileStocks") || "[]");
