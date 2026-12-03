@@ -300,7 +300,7 @@ stock.map(p=>`
 <div class="item">
 <b>${escapeHTML(p.name)}</b> (${escapeHTML(p.model)})<br>
 Quantity: ${p.qty} | Buy: ₹${p.buy} | Sell: ₹${p.sell}<br>
-<button class="danger" onclick="removeStock(${p.id})">Delete</button>
+<button class="action" onclick="addQuantity(${p.id})">Add Quantity</button><button class="danger" onclick="removeStock(${p.id})">Delete</button>
 </div>`).join("") || "No Stock Added";
 
 document.getElementById("saleProduct").innerHTML=
