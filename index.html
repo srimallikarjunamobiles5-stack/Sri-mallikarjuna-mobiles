@@ -7,405 +7,339 @@
 <title>Sri Mallikarjuna Mobiles</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f1f4f9;color:#172033}
-header{background:#123b70;color:white;padding:20px;text-align:center}
-header h2{margin:5px}
-header p{margin:5px}
-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:10px;background:white}
-nav button{border:0;padding:12px 5px;border-radius:8px;background:#e6edf7;color:#123b70;font-weight:bold}
-nav button.active{background:#123b70;color:white}
-main{padding:12px;max-width:850px;margin:auto}
-.page{display:none}
-.page.active{display:block}
-h3{color:#123b70}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.card{background:white;padding:17px;border-radius:12px;box-shadow:0 2px 8px #0001}
-.card strong{display:block;font-size:22px;margin-top:10px}
-form{background:white;padding:15px;border-radius:12px;margin-bottom:15px}
-input,select,textarea{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #ccd4df;border-radius:7px;font-size:15px}
-label{font-weight:bold;font-size:14px}
-.action{width:100%;padding:13px;border:0;border-radius:8px;background:#123b70;color:white;font-size:16px;font-weight:bold}
-.item{background:white;padding:13px;margin:9px 0;border-radius:9px;box-shadow:0 1px 5px #0001;overflow-wrap:anywhere}
-.item button{background:#c0392b;color:white;border:0;padding:7px 10px;border-radius:5px;margin-top:8px}
-.small{color:#667085;font-size:13px}
-.green{color:#16834a}
-footer{text-align:center;padding:20px;color:#667085}
+body{margin:0;font-family:Arial;background:#f1f4f8;color:#222}
+header{background:#173b68;color:white;padding:18px;text-align:center}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:white}
+nav button{flex:1;padding:12px 6px;border:0;border-radius:6px;background:#173b68;color:white}
+section{display:none;padding:15px}
+section.active{display:block}
+.card{background:white;padding:15px;margin:10px 0;border-radius:10px;box-shadow:0 2px 6px #ddd}
+input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:6px}
+.action{background:#087b49;color:white;border:0;padding:12px;border-radius:6px;width:100%;margin-top:6px}
+.danger{background:#bd3030;color:white;border:0;padding:7px;border-radius:5px}
+.item{padding:10px;border-bottom:1px solid #ddd}
+h2{color:#173b68}
 </style>
 </head>
 <body>
 
 <header>
-<h2>📱 SRI MALLIKARJUNA MOBILES</h2>
-<p>Shop Management System</p>
-<p>సేల్స్ | సర్వీస్ | స్టాక్ | బిల్లింగ్</p>
+<h2 style="color:white">Sri Mallikarjuna Mobiles</h2>
+<p>Accessories & Mobile Service Management</p>
 </header>
 
 <nav>
-<button class="active" onclick="showPage('home',this)">🏠 Home</button>
-<button onclick="showPage('sales',this)">📱 Sales</button>
-<button onclick="showPage('service',this)">🔧 Service</button>
-<button onclick="showPage('stock',this)">📦 Stock</button>
-<button onclick="showPage('customers',this)">👥 Customers</button>
-<button onclick="showPage('expenses',this)">💰 Expenses</button>
-<button onclick="showPage('reports',this)">📊 Reports</button>
+<button onclick="showPage('dashboard')">Dashboard</button>
+<button onclick="showPage('stock')">Stock</button>
+<button onclick="showPage('sales')">Sales</button>
+<button onclick="showPage('service')">Service</button>
+<button onclick="showPage('customers')">Customers</button>
+<button onclick="showPage('expenses')">Expenses</button>
+<button onclick="showPage('reports')">Reports</button>
 </nav>
 
-<main>
-
-<section id="home" class="page active">
-<h3>🏠 Shop Dashboard</h3>
-<div class="cards">
-<div class="card">📱 Total Sales<strong id="totalSales">₹0</strong></div>
-<div class="card">📦 Stock Items<strong id="totalStock">0</strong></div>
-<div class="card">🔧 Service Jobs<strong id="totalService">0</strong></div>
-<div class="card">💸 Expenses<strong id="totalExpenses">₹0</strong></div>
+<section id="dashboard" class="active">
+<h2>Dashboard</h2>
+<div class="card">Total Stock Items: <b id="totalStock">0</b></div>
+<div class="card">Total Sales: ₹<b id="totalSales">0</b></div>
+<div class="card">Service Records: <b id="totalService">0</b></div>
+<div class="card">Total Expenses: ₹<b id="totalExpenses">0</b></div>
+<div class="card">
+<h3>Low Stock Alert</h3>
+<div id="lowStock"></div>
 </div>
-<h3>Welcome!</h3>
-<p>మీ షాప్ వివరాలను ఇక్కడ నిర్వహించండి.</p>
 </section>
 
-<section id="sales" class="page">
-<h3>📱 Mobile Sales / Billing</h3>
-<form id="salesForm">
-<label>Customer Name</label>
-<input id="saleCustomer" placeholder="Customer name" required>
-<label>Mobile Number</label>
-<input id="salePhone" type="tel" placeholder="Phone number">
-<label>Product Name</label>
-<input id="saleProduct" placeholder="Mobile / Accessories" required>
-<label>Quantity</label>
-<input id="saleQty" type="number" min="1" value="1" required>
-<label>Price (₹)</label>
-<input id="salePrice" type="number" min="0" placeholder="Amount" required>
-<button class="action">Save Sale</button>
-</form>
-<h3>Sales History</h3>
-<div id="salesList"></div>
-</section>
-
-<section id="service" class="page">
-<h3>🔧 Mobile Repair & Service</h3>
-<form id="serviceForm">
-<label>Customer Name</label>
-<input id="serviceCustomer" required>
-<label>Phone Number</label>
-<input id="servicePhone" type="tel">
-<label>Mobile Model</label>
-<input id="serviceModel" placeholder="Mobile model" required>
-<label>Problem</label>
-<textarea id="serviceProblem" placeholder="Repair problem" required></textarea>
-<label>Service Charge (₹)</label>
-<input id="serviceCharge" type="number" min="0" value="0">
-<label>Status</label>
-<select id="serviceStatus">
-<option>Received</option>
-<option>In Progress</option>
-<option>Completed</option>
-<option>Delivered</option>
-</select>
-<button class="action">Save Service</button>
-</form>
-<h3>Service Records</h3>
-<div id="serviceList"></div>
-</section>
-
-
-<section id="stock" class="page">
-<h3>📦 Stock Maintenance</h3>
-
-<form id="stockForm">
-<label>Product Name</label>
-<input id="stockName" placeholder="Product Name" required>
-
-<label>Model Number</label>
-<input id="stockModel" placeholder="Model Number">
-
-<label>Purchase Price (₹)</label>
-<input id="stockBuy" type="number" min="0" required>
-
-<label>Selling Price (₹)</label>
-<input id="stockSell" type="number" min="0" required>
-
-<label>Quantity</label>
-<input id="stockQty" type="number" min="0" required>
-
-<button class="action" type="submit">Add Stock</button>
-</form>
-
+<section id="stock">
+<h2>📦 Stock Maintenance</h2>
+<div class="card">
+<input id="stockName" placeholder="Product Name (e.g. Charger)">
+<input id="stockModel" placeholder="Model / Type">
+<input id="stockBuy" type="number" min="0" placeholder="Purchase Price">
+<input id="stockSell" type="number" min="0" placeholder="Selling Price">
+<input id="stockQty" type="number" min="0" placeholder="Quantity">
+<button class="action" onclick="addStock()">Add Stock</button>
+</div>
+<div class="card">
 <h3>Available Stock</h3>
 <div id="stockList"></div>
+</div>
 </section>
 
+<section id="sales">
+<h2>💰 Sales</h2>
+<div class="card">
+<select id="saleProduct">
+<option value="">Select Product</option>
+</select>
+<input id="saleQty" type="number" min="1" placeholder="Quantity">
+<input id="salePrice" type="number" min="0" placeholder="Selling Price">
+<button class="action" onclick="addSale()">Save Sale</button>
+</div>
+<div class="card">
+<h3>Sales History</h3>
+<div id="salesList"></div>
+</div>
+</section>
 
+<section id="service">
+<h2>🔧 Mobile Service</h2>
+<div class="card">
+<input id="serviceName" placeholder="Customer Name">
+<input id="servicePhone" placeholder="Phone Number">
+<input id="serviceModel" placeholder="Mobile Model">
+<input id="serviceProblem" placeholder="Problem / Repair Details">
+<input id="serviceAmount" type="number" min="0" placeholder="Service Charge">
+<button class="action" onclick="addService()">Save Service</button>
+</div>
+<div class="card">
+<h3>Service Records</h3>
+<div id="serviceList"></div>
+</div>
+</section>
 
-<script>
-let stocks = JSON.parse(localStorage.getItem("mobileStocks") || "[]");
-
-function addStock() {
-    const name = document.getElementById("stockName").value.trim();
-    const model = document.getElementById("stockModel").value.trim();
-    const buy = Number(document.getElementById("stockBuy").value);
-    const sell = Number(document.getElementById("stockSell").value);
-    const qty = Number(document.getElementById("stockQty").value);
-
-    if (!name || !model || !document.getElementById("stockBuy").value ||
-        !document.getElementById("stockSell").value ||
-        document.getElementById("stockQty").value === "" ||
-        buy < 0 || sell < 0 || qty < 0) {
-        alert("Please enter all stock details correctly");
-        return;
-    }
-
-    stocks.push({name, model, buy, sell, qty});
-    localStorage.setItem("mobileStocks", JSON.stringify(stocks));
-
-    document.getElementById("stockName").value = "";
-    document.getElementById("stockModel").value = "";
-    document.getElementById("stockBuy").value = "";
-    document.getElementById("stockSell").value = "";
-    document.getElementById("stockQty").value = "";
-
-    renderStocks();
-    alert("Stock Added Successfully!");
-}
-
-function renderStocks() {
-    const list = document.getElementById("stockList");
-    list.innerHTML = "";
-
-    stocks.forEach((item, index) => {
-        const div = document.createElement("div");
-        div.style.cssText = "padding:12px;margin:10px 0;background:#eef3fa;border-radius:8px";
-
-        const details = document.createElement("p");
-        details.textContent = item.name + " | Model: " + item.model +
-            " | Buy: ₹" + item.buy + " | Sell: ₹" + item.sell +
-            " | Qty: " + item.qty;
-
-        const del = document.createElement("button");
-        del.textContent = "Delete";
-        del.type = "button";
-        del.onclick = () => {
-            if (confirm("Delete this stock?")) {
-                stocks.splice(index, 1);
-                localStorage.setItem("mobileStocks", JSON.stringify(stocks));
-                renderStocks();
-            }
-        };
-
-        div.append(details, del);
-        list.appendChild(div);
-    });
-}
-
-renderStocks();
-</script>
-    
-
-<section id="customers" class="page">
-<h3>👥 Customer Management</h3>
-<form id="customerForm">
-<label>Customer Name</label>
-<input id="customerName" required>
-<label>Phone Number</label>
-<input id="customerPhone" type="tel" required>
-<label>Address</label>
-<textarea id="customerAddress"></textarea>
-<button class="action">Save Customer</button>
-</form>
+<section id="customers">
+<h2>👥 Customers</h2>
+<div class="card">
+<input id="customerName" placeholder="Customer Name">
+<input id="customerPhone" placeholder="Phone Number">
+<button class="action" onclick="addCustomer()">Add Customer</button>
+</div>
+<div class="card">
 <h3>Customer List</h3>
 <div id="customerList"></div>
+</div>
 </section>
 
-<section id="expenses" class="page">
-<h3>💰 Income & Expenses</h3>
-<form id="expenseForm">
-<label>Expense Details</label>
-<input id="expenseName" placeholder="Shop rent / Electricity etc." required>
-<label>Amount (₹)</label>
-<input id="expenseAmount" type="number" min="0" required>
-<button class="action">Save Expense</button>
-</form>
+<section id="expenses">
+<h2>💸 Expenses</h2>
+<div class="card">
+<input id="expenseName" placeholder="Expense Details">
+<input id="expenseAmount" type="number" min="0" placeholder="Amount">
+<button class="action" onclick="addExpense()">Save Expense</button>
+</div>
+<div class="card">
 <h3>Expense History</h3>
 <div id="expenseList"></div>
-</section>
-
-<section id="reports" class="page">
-<h3>📊 Shop Reports</h3>
-<div class="cards">
-<div class="card">Total Sales<strong id="reportSales">₹0</strong></div>
-<div class="card">Total Expenses<strong id="reportExpenses">₹0</strong></div>
-<div class="card">Estimated Balance<strong id="reportBalance">₹0</strong></div>
-<div class="card">Total Bills<strong id="reportBills">0</strong></div>
 </div>
-<p class="small">Balance = Sales minus recorded expenses. This is not net profit.</p>
 </section>
 
-</main>
-
-<footer>
-SRI MALLIKARJUNA MOBILES<br>
-Shop Management App
-</footer>
+<section id="reports">
+<h2>📊 Reports</h2>
+<div class="card">
+<p>Total Sales: ₹<b id="reportSales">0</b></p>
+<p>Total Expenses: ₹<b id="reportExpenses">0</b></p>
+<p>Sales minus Expenses: ₹<b id="reportBalance">0</b></p>
+</div>
+</section>
 
 <script>
-const keys={
-sales:"smm_sales",
-service:"smm_service",
-stock:"smm_stock",
-customers:"smm_customers",
-expenses:"smm_expenses"
+const getData = key => {
+try { return JSON.parse(localStorage.getItem(key)) || []; }
+catch(e) { return []; }
 };
 
-function getData(key){
-try{return JSON.parse(localStorage.getItem(keys[key]))||[]}
-catch(e){return []}
-}
+const saveData = (key,data) =>
+localStorage.setItem(key,JSON.stringify(data));
 
-function saveData(key,data){
-localStorage.setItem(keys[key],JSON.stringify(data));
+let stock = getData("smm_stock");
+let sales = getData("smm_sales");
+let services = getData("smm_service");
+let customers = getData("smm_customers");
+let expenses = getData("smm_expenses");
+
+function showPage(id){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
 render();
 }
 
-function money(n){
-return "₹"+Number(n||0).toLocaleString("en-IN");
+function addStock(){
+let name=document.getElementById("stockName").value.trim();
+let model=document.getElementById("stockModel").value.trim();
+let buy=Number(document.getElementById("stockBuy").value);
+let sell=Number(document.getElementById("stockSell").value);
+let qty=Number(document.getElementById("stockQty").value);
+
+if(!name || !model || !document.getElementById("stockQty").value ||
+document.getElementById("stockBuy").value==="" ||
+document.getElementById("stockSell").value==="" ||
+qty<0 || buy<0 || sell<0){
+alert("Please enter valid stock details");
+return;
 }
 
-function showPage(id,btn){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-btn.classList.add("active");
+stock.push({
+id:Date.now(),name,model,buy,sell,qty
+});
+saveData("smm_stock",stock);
+
+document.getElementById("stockName").value="";
+document.getElementById("stockModel").value="";
+document.getElementById("stockBuy").value="";
+document.getElementById("stockSell").value="";
+document.getElementById("stockQty").value="";
+
+render();
+alert("Stock Added Successfully!");
 }
 
-function addItem(key,item){
-let data=getData(key);
-data.unshift({...item,id:Date.now(),date:new Date().toLocaleDateString("en-IN")});
-saveData(key,data);
+function addSale(){
+let id=Number(document.getElementById("saleProduct").value);
+let qty=Number(document.getElementById("saleQty").value);
+let price=Number(document.getElementById("salePrice").value);
+let product=stock.find(p=>p.id===id);
+
+if(!product || !Number.isInteger(qty) || qty<=0 ||
+!document.getElementById("salePrice").value || price<0){
+alert("Please enter valid sale details");
+return;
+}
+if(product.qty<qty){
+alert("Not enough stock available!");
+return;
 }
 
-function removeItem(key,id){
-if(!confirm("Delete this record?"))return;
-let data=getData(key).filter(x=>x.id!==id);
-saveData(key,data);
-}
-
-function showList(id,key,formatter){
-let data=getData(key);
-document.getElementById(id).innerHTML=data.length?
-data.map(x=>`<div class="item">${formatter(x)}
-<button onclick="removeItem('${key}',${x.id})">Delete</button>
-</div>`).join(""):"<p>No records found.</p>";
-}
-
-document.getElementById("salesForm").addEventListener("submit",function(e){
-e.preventDefault();
-let qty=Number(saleQty.value);
-let price=Number(salePrice.value);
-addItem("sales",{
-customer:saleCustomer.value,
-phone:salePhone.value,
-product:saleProduct.value,
+product.qty-=qty;
+sales.push({
+name:product.name,
 qty:qty,
 price:price,
-total:qty*price
-});
-this.reset();
-saleQty.value=1;
+total:qty*price,
+date:new Date().toLocaleString()
 });
 
-document.getElementById("serviceForm").addEventListener("submit",function(e){
-e.preventDefault();
-addItem("service",{
-customer:serviceCustomer.value,
-phone:servicePhone.value,
-model:serviceModel.value,
-problem:serviceProblem.value,
-charge:Number(serviceCharge.value),
-status:serviceStatus.value
-});
-this.reset();
-});
+saveData("smm_stock",stock);
+saveData("smm_sales",sales);
 
-document.getElementById("stockForm").addEventListener("submit",function(e){
-e.preventDefault();
-addItem("stock",{
-name:stockName.value,
-qty:Number(stockQty.value),
-buy:Number(stockBuy.value),
-sell:Number(stockSell.value)
-});
-this.reset();
-});
+document.getElementById("saleQty").value="";
+document.getElementById("salePrice").value="";
+render();
+alert("Sale Saved Successfully!");
+}
 
-document.getElementById("customerForm").addEventListener("submit",function(e){
-e.preventDefault();
-addItem("customers",{
-name:customerName.value,
-phone:customerPhone.value,
-address:customerAddress.value
+function addService(){
+let name=document.getElementById("serviceName").value.trim();
+let phone=document.getElementById("servicePhone").value.trim();
+let model=document.getElementById("serviceModel").value.trim();
+let problem=document.getElementById("serviceProblem").value.trim();
+let amount=document.getElementById("serviceAmount").value;
+
+if(!name || !phone || !model || !problem || amount==="" || Number(amount)<0){
+alert("Please fill all service details");
+return;
+}
+
+services.push({
+name,phone,model,problem,amount:Number(amount),
+date:new Date().toLocaleString()
 });
-this.reset();
+saveData("smm_service",services);
+
+["serviceName","servicePhone","serviceModel","serviceProblem","serviceAmount"]
+.forEach(id=>document.getElementById(id).value="");
+
+render();
+alert("Service Record Saved!");
+}
+
+function addCustomer(){
+let name=document.getElementById("customerName").value.trim();
+let phone=document.getElementById("customerPhone").value.trim();
+if(!name || !phone){alert("Enter customer details");return;}
+
+customers.push({name,phone});
+saveData("smm_customers",customers);
+document.getElementById("customerName").value="";
+document.getElementById("customerPhone").value="";
+render();
+}
+
+function addExpense(){
+let name=document.getElementById("expenseName").value.trim();
+let amount=document.getElementById("expenseAmount").value;
+if(!name || amount==="" || Number(amount)<0){
+alert("Enter valid expense details");return;
+}
+expenses.push({
+name,amount:Number(amount),date:new Date().toLocaleString()
 });
+saveData("smm_expenses",expenses);
+document.getElementById("expenseName").value="";
+document.getElementById("expenseAmount").value="";
+render();
+}
 
-document.getElementById("stockForm").addEventListener("submit", function(e) {
-    e.preventDefault();
-
-    const name = document.getElementById("stockName").value;
-    const qty = Number(document.getElementById("stockQty").value);
-    const buy = Number(document.getElementById("stockBuy").value);
-    const sell = Number(document.getElementById("stockSell").value);
-
-    addItem("stock", {
-        name: name,
-        qty: qty,
-        buy: buy,
-        sell: sell
-    });
-
-    this.reset();
-});
+function removeStock(id){
+if(!confirm("Delete this stock item?"))return;
+stock=stock.filter(p=>p.id!==id);
+saveData("smm_stock",stock);
+render();
+}
 
 function render(){
-let sales=getData("sales");
-let services=getData("service");
-let stock=getData("stock");
-let customers=getData("customers");
-let expenses=getData("expenses");
+document.getElementById("stockList").innerHTML=
+stock.map(p=>`
+<div class="item">
+<b>${escapeHTML(p.name)}</b> (${escapeHTML(p.model)})<br>
+Quantity: ${p.qty} | Buy: ₹${p.buy} | Sell: ₹${p.sell}<br>
+<button class="danger" onclick="removeStock(${p.id})">Delete</button>
+</div>`).join("") || "No Stock Added";
 
-let total=sales.reduce((s,x)=>s+x.total,0);
-let spent=expenses.reduce((s,x)=>s+x.amount,0);
+document.getElementById("saleProduct").innerHTML=
+'<option value="">Select Product</option>'+
+stock.map(p=>`<option value="${p.id}">${escapeHTML(p.name)} - Qty ${p.qty}</option>`).join("");
 
-totalSales.textContent=money(total);
-totalStock.textContent=stock.reduce((s,x)=>s+x.qty,0);
-totalService.textContent=services.length;
-totalExpenses.textContent=money(spent);
+document.getElementById("salesList").innerHTML=
+sales.map(s=>`<div class="item">
+${escapeHTML(s.name)} - ${s.qty} x ₹${s.price}
+= ₹${s.total}<br><small>${escapeHTML(s.date || "")}</small>
+</div>`).join("") || "No Sales";
 
-reportSales.textContent=money(total);
-reportExpenses.textContent=money(spent);
-reportBalance.textContent=money(total-spent);
-reportBills.textContent=sales.length;
+document.getElementById("serviceList").innerHTML=
+services.map(s=>`<div class="item">
+<b>${escapeHTML(s.name)}</b> - ${escapeHTML(s.phone)}<br>
+${escapeHTML(s.model)} | ${escapeHTML(s.problem)}<br>
+Charge: ₹${s.amount}
+</div>`).join("") || "No Service Records";
 
-showList("salesList","sales",x=>
-`<b>${x.product}</b><br>Customer: ${x.customer}<br>Phone: ${x.phone||"-"}<br>Quantity: ${x.qty}<br>Total: ${money(x.total)}<br><span class="small">${x.date}</span>`);
+document.getElementById("customerList").innerHTML=
+customers.map(c=>`<div class="item">
+${escapeHTML(c.name)} - ${escapeHTML(c.phone)}
+</div>`).join("") || "No Customers";
 
-showList("serviceList","service",x=>
-`<b>${x.model}</b><br>Customer: ${x.customer}<br>Problem: ${x.problem}<br>Charge: ${money(x.charge)}<br>Status: ${x.status}<br><span class="small">${x.date}</span>`);
+document.getElementById("expenseList").innerHTML=
+expenses.map(e=>`<div class="item">
+${escapeHTML(e.name)} - ₹${e.amount}
+<br><small>${escapeHTML(e.date || "")}</small>
+</div>`).join("") || "No Expenses";
 
-showList("stockList","stock",x=>
-`<b>${x.name}</b><br>Quantity: ${x.qty}<br>Buying: ${money(x.buy)}<br>Selling: ${money(x.sell)}`);
+let totalSales=sales.reduce((sum,s)=>sum+Number(s.total || 0),0);
+let totalExpenses=expenses.reduce((sum,e)=>sum+Number(e.amount || 0),0);
 
-showList("customersList","customers",x=>
-`<b>${x.name}</b><br>Phone: ${x.phone}<br>Address: ${x.address||"-"}`);
+document.getElementById("totalStock").textContent=
+stock.reduce((sum,p)=>sum+Number(p.qty || 0),0);
+document.getElementById("totalSales").textContent=totalSales;
+document.getElementById("totalService").textContent=services.length;
+document.getElementById("totalExpenses").textContent=totalExpenses;
 
-showList("customerList","customers",x=>
-`<b>${x.name}</b><br>Phone: ${x.phone}<br>Address: ${x.address||"-"}`);
+document.getElementById("lowStock").innerHTML=
+stock.filter(p=>p.qty<=5).map(p=>
+`<div class="item">${escapeHTML(p.name)} - Only ${p.qty} left</div>`
+).join("") || "No Low Stock";
 
-showList("expenseList","expenses",x=>
-`<b>${x.name}</b><br>Amount: ${money(x.amount)}<br><span class="small">${x.date}</span>`);
+document.getElementById("reportSales").textContent=totalSales;
+document.getElementById("reportExpenses").textContent=totalExpenses;
+document.getElementById("reportBalance").textContent=totalSales-totalExpenses;
+}
+
+function escapeHTML(value){
+return String(value ?? "").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
 }
 
 render();
 </script>
 </body>
-</html>   
+</html>
