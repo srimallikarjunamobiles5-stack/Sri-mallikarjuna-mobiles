@@ -269,6 +269,23 @@ document.getElementById("expenseName").value="";
 document.getElementById("expenseAmount").value="";
 render();
 }
+function addQuantity(id){
+let product=stock.find(p=>p.id===id);
+if(!product)return;
+
+let qty=Number(prompt("Enter new quantity:"));
+
+if(!Number.isInteger(qty) || qty<=0){
+alert("Enter a valid quantity");
+return;
+}
+
+product.qty+=qty;
+saveData("smm_stock",stock);
+render();
+alert("Stock Quantity Updated!");
+}
+  
 
 function removeStock(id){
 if(!confirm("Delete this stock item?"))return;
