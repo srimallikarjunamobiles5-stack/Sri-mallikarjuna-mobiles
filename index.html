@@ -530,7 +530,7 @@ Stock: ${escapeHTML(w.stockStatus)}<br>
 Visit: ${escapeHTML(w.visitDate)} ${escapeHTML(w.visitTime)}<br>
 Follow-up: ${escapeHTML(w.followDate||"Not scheduled")}<br>
 Status: <span class="status">${escapeHTML(w.status)}</span><br>
-Notes: ${escapeHTML(w.notes||"None")}<br>
+Notes: ${escapeHTML(w.notes||"None")}<br><button class="smallbtn" style="background:#173b68;color:white" onclick="editWalkin(${w.id})">Edit</button>
 <button class="smallbtn" style="background:#e6a700" onclick="updateWalkinStatus(${w.id})">Update Status</button>
 <button class="danger" onclick="deleteWalkin(${w.id})">Delete</button>
 </div>`;
