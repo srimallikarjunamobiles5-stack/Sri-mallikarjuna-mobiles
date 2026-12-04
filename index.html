@@ -443,6 +443,35 @@ if(!newStatus)return;
 item.status=newStatus.trim();
 saveData("smm_walkins",walkins);
 render();
+}function editWalkin(id){
+const w=walkins.find(x=>x.id===id);
+if(!w)return;
+
+const fields=[
+["Customer Name","name"],
+["Phone Number","phone"],
+["Requirement Type","category"],
+["Product / Service","product"],
+["Brand / Model","model"],
+["Budget","budget"],
+["Stock Availability","stockStatus"],
+["Follow-up Date (YYYY-MM-DD)","followDate"],
+["Status","status"],
+["Notes","notes"]
+];
+
+const updated={};
+
+for(const [label,key] of fields){
+const value=prompt("Enter "+label+":",w[key]??"");
+if(value===null)return;
+updated[key]=value;
+}
+
+Object.assign(w,updated);
+saveData("smm_walkins",walkins);
+render();
+alert("Customer Details Updated!");
 }
 
 function getDueWalkins(){
